@@ -2,7 +2,7 @@
 
 OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程序，由 OneOPCAI 一人AI突围开发。它在你的电脑上配合 Google Chrome 完成视频下载、评论与回复导出、账号主页作品快照；任务与结果按 AgentSchool 账号保存在本机。
 
-本仓库只提供已编译的多平台安装包，不包含源代码。
+本仓库发布官方构建的 Windows、macOS 与 Linux 安装包，以及随包文档。
 
 ## 下载
 
@@ -16,6 +16,27 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
   SHA-256：`40a3053601132edf2dfbdcaa16411008c120d772f822a5ee830822b2e1f546dd`
 - **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.3-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.3-linux-amd64.zip)
   SHA-256：`aab1a31063b446cc7bc3ff40200fdfe09e0498c759ac3c93e72bf99a75a739a6`
+
+## 压缩包内容
+
+每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.2.3-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
+
+| 文件 | 作用 |
+| --- | --- |
+| `oneopcai-clipper-desktop.exe`（Windows）<br>`oneopcai-clipper-desktop`（macOS / Linux） | 桌面主程序。负责启动常驻服务、连接本机 Chrome、调用内置浏览器插件，执行下载、评论导出和主页快照等任务。运行 `setup` 后会安装短命令 `oneopcai-clipper`。 |
+| `安装教程.html` | 图文安装教程。说明如何运行 `setup`、连接 Chrome、安装或复用内置插件，以及完成登录。 |
+| `Chrome 与配套组件准备.md` | 检查并安装 Google Chrome 的说明，以及桌面端与浏览器插件配合前的准备步骤。 |
+| `使用说明.txt` | 完整使用手册。包含 `download`、`comments`、`profile`、`history`、`status`、`stop` 等命令的参数、流程、文件位置和退出码说明。 |
+| `使用声明.md` | 使用范围、内容版权与个人信息注意事项。 |
+| `skills/oneopcai-clipper/SKILL.md` | 配套 Skill 说明。给支持 Skill 的 AI 工具读取，帮助 Agent 自动调用桌面命令；普通用户手动使用时可查阅，不需要执行。 |
+| `manifest.json` | 包元数据。记录安装包版本、目标平台、内置浏览器插件版本、构建时间和文件校验信息，供安装与排查使用，不需要手动修改。 |
+
+## 它如何工作
+
+- 桌面程序在本机启动常驻服务，通过 Chrome 的调试连接操作同一台设备上的 Google Chrome；
+- 浏览器插件负责页面识别、媒体与接口访问，并把任务交给桌面端；
+- 下载、评论导出和主页快照由本机命令发起，文件保存在本机品牌目录，任务记录按 AgentSchool 账号保存在本机；
+- 抖音页面可以保持游客状态，AgentSchool 账号用于登录和任务记录。
 
 ## 系统要求
 
@@ -31,23 +52,30 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 4. 在另一个终端运行 `oneopcai-clipper login`，在 Desktop 连接的 Chrome 中完成 AgentSchool 登录。官网提供「在此设备保持登录」时，可在自己的设备上勾选。
 5. 在同一次常驻会话中使用以下命令提交和查询。
 
-```text
-oneopcai-clipper download "<抖音作品链接或分享文本>"
-oneopcai-clipper comments "<抖音作品链接或分享文本>"
-oneopcai-clipper profile "<抖音主页链接、分享文本或 sec_uid>"   # 默认且最多 18 条
-oneopcai-clipper history
-oneopcai-clipper status
-```
+| 命令 | 作用 |
+| --- | --- |
+| `oneopcai-clipper download "<抖音作品链接或分享文本>"` | 下载作品视频到本机。 |
+| `oneopcai-clipper comments "<抖音作品链接或分享文本>"` | 导出作品评论与回复。 |
+| `oneopcai-clipper profile "<抖音主页链接、分享文本或 sec_uid>"` | 导出账号主页作品快照。默认且最多 18 条，`--count` 只能缩小到 1–18。 |
+| `oneopcai-clipper history` | 查看任务记录、状态与已保存文件。 |
+| `oneopcai-clipper status` | 查看常驻服务状态。 |
+| `oneopcai-clipper stop` | 停止常驻服务。 |
+
+批量提交时，每个链接单独作为一个参数传入，例如 `oneopcai-clipper comments "<链接1>" "<链接2>"`。同一批任务使用一个 `serve` 实例，任务依次处理。若要为整批指定下载目录，在启动时运行 `oneopcai-clipper serve --dir "<目录>"`。
 
 详细步骤见包内 `安装教程.html`、`Chrome 与配套组件准备.md` 和 `使用说明.txt`。macOS 首次运行若被系统拦截，请按系统提示在「隐私与安全性」中允许。
 
 ## 升级
 
-下载新版发布包解压覆盖，重新运行 `setup`，再按安装教程确认浏览器插件已更新。升级前可先运行 `oneopcai-clipper stop` 停止常驻。
+先运行 `oneopcai-clipper stop` 停止常驻，再下载新版发布包解压覆盖，重新运行 `setup`，然后按安装教程确认浏览器插件已更新。升级完成后重新运行 `serve`，并刷新已打开的抖音页面。
 
 ## 文件与记录
 
-默认品牌目录：Windows 为 `%USERPROFILE%\oneopcai`，其他系统为 `~/oneopcai`。视频、评论和主页快照保存在 `clipper-downloads`；任务记录位于 `clipper-data/history.sqlite3`。
+默认品牌目录：Windows 为 `%USERPROFILE%\oneopcai`，其他系统为 `~/oneopcai`。
+
+- 视频、评论和主页快照保存在 `clipper-downloads`；
+- 评论 JSON 在 `clipper-downloads/comments`，主页快照在 `clipper-downloads/profiles`；
+- 任务记录位于 `clipper-data/history.sqlite3`，包含文件大小、SHA-256 与保存状态。
 
 ## 浏览器插件单独下载
 
