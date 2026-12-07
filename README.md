@@ -6,20 +6,22 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 
 ## 下载
 
-**当前版本 0.2.3**（内置 OneOPCAI Clipper 浏览器插件 0.6.2）
+**当前版本 0.2.4**（内置 OneOPCAI Clipper 浏览器插件 0.6.2）
 
-- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.3-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.3-windows-amd64.zip)
-  SHA-256：`5bbbb1edce95e882f4ed18e20ebd91a78db23a908c24297005733c8a3f5d4fff`
-- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.3-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.3-darwin-amd64.zip)
-  SHA-256：`d2677541d522b1b459d1f5c9a35dbb23d0d79b03c3cf558db2a1838654d7325a`
-- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.3-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.3-darwin-arm64.zip)
-  SHA-256：`40a3053601132edf2dfbdcaa16411008c120d772f822a5ee830822b2e1f546dd`
-- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.3-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.3-linux-amd64.zip)
-  SHA-256：`aab1a31063b446cc7bc3ff40200fdfe09e0498c759ac3c93e72bf99a75a739a6`
+- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.4-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.4-windows-amd64.zip)
+  SHA-256：`71bcf4f41a1fa698855f6d105018a668a428b23c72018ea7a45a941a7231e8eb`
+- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.4-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.4-darwin-amd64.zip)
+  SHA-256：`a45b6f62700f65e723b02550201cb0e9f5d2546fd69dcb70b65d9166c5dd6bd9`
+- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.4-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.4-darwin-arm64.zip)
+  SHA-256：`cab7982811ac565a8d1dbe4ef0ae076e1f5bf5dac9cc0872fe2dbf20d1f176c6`
+- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.2.4-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.2.4-linux-amd64.zip)
+  SHA-256：`e27fa5a75d1cedca8a3eb0ecf1d8cee0d74d65a83bc6a4957a4e0cc995006a2f`
+
+0.2.4 的变化：用 `oneopcai-clipper history` 查看主页快照任务时，记录里直接带请求条数、采集条数、状态、停止原因和覆盖度，不用打开快照文件；macOS 与 Linux 包解压后可直接运行。
 
 ## 压缩包内容
 
-每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.2.3-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
+每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.2.4-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
 
 | 文件 | 作用 |
 | --- | --- |
@@ -57,7 +59,7 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 | `oneopcai-clipper download "<抖音作品链接或分享文本>"` | 下载作品视频到本机。 |
 | `oneopcai-clipper comments "<抖音作品链接或分享文本>"` | 导出作品评论与回复。 |
 | `oneopcai-clipper profile "<抖音主页链接、分享文本或 sec_uid>"` | 导出账号主页作品快照。默认且最多 18 条，`--count` 只能缩小到 1–18。 |
-| `oneopcai-clipper history` | 查看任务记录、状态与已保存文件。 |
+| `oneopcai-clipper history` | 查看任务记录、状态与已保存文件。主页快照任务带请求条数和快照摘要（采集条数、状态、停止原因、覆盖度）。 |
 | `oneopcai-clipper status` | 查看常驻服务状态。 |
 | `oneopcai-clipper stop` | 停止常驻服务。 |
 
@@ -75,7 +77,7 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 
 - 视频、评论和主页快照保存在 `clipper-downloads`；
 - 评论 JSON 在 `clipper-downloads/comments`，主页快照在 `clipper-downloads/profiles`；
-- 任务记录位于 `clipper-data/history.sqlite3`，包含文件大小、SHA-256 与保存状态。
+- 任务记录位于 `clipper-data/history.sqlite3`，包含文件大小、SHA-256 与保存状态；主页快照任务另带请求条数与快照摘要。记录只保存在本机。
 
 ## 浏览器插件单独下载
 
