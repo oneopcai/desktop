@@ -79,9 +79,9 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 - 评论 JSON 在 `clipper-downloads/comments`，主页快照在 `clipper-downloads/profiles`；
 - 任务记录位于 `clipper-data/history.sqlite3`，包含文件大小、SHA-256 与保存状态；主页快照任务另带请求条数与快照摘要。记录只保存在本机。
 
-## 浏览器插件单独下载
+## 浏览器插件
 
-只需要浏览器插件时，见 [browser-extension](https://gitee.com/oneopcai/browser-extension)（[GitHub](https://github.com/oneopcai/browser-extension)）。
+OneOPCAI Clipper 浏览器插件随桌面安装包一起提供，装好桌面端即同时装好。运行 `setup` 时，插件文件被放到品牌目录下的 `clipper-extension`；桌面程序连接 Chrome 时，自动把插件装进浏览器。
 
 ## 使用声明
 
