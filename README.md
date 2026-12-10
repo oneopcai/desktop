@@ -6,18 +6,25 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 
 ## 下载
 
-**当前版本 0.3.1**（内置 OneOPCAI Clipper 浏览器插件 0.6.5）
+**当前版本 0.3.2**（内置 OneOPCAI Clipper 浏览器插件 0.6.5）
 
-- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.1-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.1-windows-amd64.zip)
-  SHA-256：`98e4c3945a48f401d05e40f06d528e94b5773d55839afc8109c4ca61868d3b75`
-- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.1-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.1-darwin-amd64.zip)
-  SHA-256：`e3c4306db5d6c7d9b8009f134a0f0caeea68a041cc6a339783a9921fd1510e3f`
-- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.1-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.1-darwin-arm64.zip)
-  SHA-256：`e555b6ff282a07ddb6bdf576d5dc96c364f1378dc76f2b868af34aa0883075ea`
-- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.1-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.1-linux-amd64.zip)
-  SHA-256：`2f2cbe41e107cd6f48f39235aae8d3b44ca1e830e50e8d192ccd0ac858d253b0`
+- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-windows-amd64.zip)
+  SHA-256：`eda4b127ad084d3a407bdc9a955c441b8e7ff2d6954beb05ba609ffc12716739`
+- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-amd64.zip)
+  SHA-256：`d8df4f073ba1d003b2003659adf12fb4a6dab8ddba74982b86d5a2b682b0811a`
+- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-arm64.zip)
+  SHA-256：`d05c8a634d676db42309074b8f5b7e442ca0c7b7d7855a03ed62fe5089329662`
+- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-linux-amd64.zip)
+  SHA-256：`df742da8f1a53499cc544609ce3ef777a5df30846cd3a522464e9ff7c1d6c752`
 
-0.3.1 的变化（相对上一个公开版本 0.3.0）：
+0.3.2 的变化（相对上一个公开版本 0.3.1）：
+
+- **图文作品（抖音的 note）现在说清楚「暂不支持」，不再报成别的错误。** 图文笔记的分享链接以前被当成「不是抖音作品或主页的链接」，提示里还把这条链接当示例显示；现在提示「图文作品 <作品编号> 暂不支持下载：本程序只下载视频作品」。作品编号写在 `/video/` 地址里的图文同样认得出，任务记录的原因代码是 `note_unsupported`。图文的图片和文字目前不采集，重试无用。
+- **批量提交时，逐条说出哪一条没被接受、为什么。** 一批里有一条链接不对时，其余的照常提交和处理；终端逐条写出被拒的输入和原因（「无法识别」是没看懂这个输入，「不支持」是图文作品这类目前做不了的），最后一行是「共 N 条输入：X 条已提交，Y 条未提交」。被拒的链接整条显示，不再截到作品编号之前。只要有一条没被接受，退出码仍是 1。
+- **刚启动的那一下不再被别的命令挤掉。** 以前程序刚启动的瞬间如果同时运行了 `status`，启动中的程序偶尔会误报「已有 OneOPCAI Clipper Desktop 在运行」然后退出，其实什么都没在运行；现在会先等一下再下结论。真有程序在运行时，这句提示晚半秒出现。
+- **从 0.3.0 或 0.3.1 升级不用重新登录。** 运行新版的 `setup` 即可，登录状态、任务记录、设置和已下载的文件都保留。
+
+0.3.1 的变化（相对 0.3.0）：
 
 - **`login` 等你完成网页登录时，不再反复向 AgentSchool 查询。** 0.3.0 在等待期间大约每秒查询一次登录状态；0.3.1 只在浏览器页面发生变化时确认（打开登录页时、离开登录区之后），其余时间不发送请求。登录的步骤、命令和登录状态的保存方式都没有变。
 - **等待超时或连接断开时提示更清楚。** 超时会说明等了多久也没有等到在 Chrome 里完成登录；这时重新运行 `oneopcai-clipper login`，浏览器里已经登录的话直接通过。
@@ -31,11 +38,11 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 - **新增 `logout` 命令。** 撤销平台上的会话并删除本机凭据，不影响浏览器里的官网登录。
 - **`status` 多了登录信息。** 账号、登录时间、最近一次联系平台的时间和凭据存放位置。
 
-Windows 版在真实环境里验证过登录（含等待之后完成登录）、评论导出和从 0.3.0 升级；macOS 与 Linux 版由同一份代码构建并通过了打包检查（Linux 版在 Ubuntu 上确认能启动），还没有在真机上完整跑过。
+Windows 版的 0.3.2 发布包在真实环境里验证过图文链接的拒绝提示、批量提交、视频下载和从 0.3.1 升级（登录状态保留）；此前的版本验证过登录（含等待之后完成登录）和评论导出。macOS 与 Linux 版由同一份代码构建并通过了打包检查（Linux 版在 Ubuntu 上确认能启动），还没有在真机上完整跑过。
 
 ## 压缩包内容
 
-每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.3.1-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
+每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.3.2-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
 
 | 文件 | 作用 |
 | --- | --- |
@@ -74,13 +81,15 @@ Windows 版在真实环境里验证过登录（含等待之后完成登录）、
 | `oneopcai-clipper download "<抖音作品链接或分享文本>"` | 下载作品视频到本机。 |
 | `oneopcai-clipper comments "<抖音作品链接或分享文本>"` | 导出作品评论与回复。 |
 | `oneopcai-clipper profile "<抖音主页链接、分享文本或 sec_uid>"` | 导出账号主页作品快照。默认且最多 18 条，`--count` 只能缩小到 1–18。 |
-| `oneopcai-clipper history` | 查看任务记录、状态与已保存文件，只读本机，断网时也可用。下载中的任务带已收字节数；失败的任务带原因代码，例如 `download_stalled`（下载停顿，未能续接）；主页快照任务带请求条数和快照摘要。 |
+| `oneopcai-clipper history` | 查看任务记录、状态与已保存文件，只读本机，断网时也可用。下载中的任务带已收字节数；失败的任务带原因代码，例如 `download_stalled`（下载停顿，未能续接）、`note_unsupported`（图文作品，本程序目前只处理视频）；主页快照任务带请求条数和快照摘要。 |
 | `oneopcai-clipper status` | 查看常驻服务状态与登录状态。 |
 | `oneopcai-clipper login` | 登录 AgentSchool。登录状态保存在本机，之后不需要重复登录。 |
 | `oneopcai-clipper logout` | 退出登录：撤销平台上的会话并删除本机凭据，不影响浏览器里的官网登录。 |
 | `oneopcai-clipper stop` | 停止常驻服务。 |
 
 批量提交时，每个链接单独作为一个参数传入，例如 `oneopcai-clipper comments "<链接1>" "<链接2>"`。同一批任务使用一个 `serve` 实例，任务依次处理。若要为整批指定下载目录，在启动时运行 `oneopcai-clipper serve --dir "<目录>"`。
+
+一批里有的输入没被接受时，其余的照常提交和处理，终端逐条写出是哪一条、为什么。
 
 没有登录时，`download`、`comments`、`profile` 和 `history` 以退出码 4 结束并提示先运行 `oneopcai-clipper login`，不会先打开 Chrome。
 
@@ -94,7 +103,7 @@ Windows 版在真实环境里验证过登录（含等待之后完成登录）、
 
 先运行 `oneopcai-clipper stop` 停止常驻，再下载新版发布包解压覆盖，重新运行 `setup`，然后按安装教程确认浏览器插件已更新。升级完成后重新运行 `serve`，并刷新已打开的抖音页面。
 
-从 0.3.0 升级：运行新版的 `setup` 即可，不需要重新登录；任务记录、设置和已下载的文件都保留。
+从 0.3.0 或 0.3.1 升级：运行新版的 `setup` 即可，不需要重新登录；任务记录、设置和已下载的文件都保留。
 
 从 0.2.6 或更早的版本升级：第一次使用前运行一次 `oneopcai-clipper login`。0.3.0 起登录状态由桌面程序保存在本机；已有的任务记录、设置和已下载的文件都保留。
 
