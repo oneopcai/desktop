@@ -6,16 +6,25 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 
 ## 下载
 
-**当前版本 0.3.2**（内置 OneOPCAI Clipper 浏览器插件 0.6.5）
+**当前版本 0.4.0**（内置 OneOPCAI Clipper 浏览器插件 0.7.0）
 
-- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-windows-amd64.zip)
-  SHA-256：`eda4b127ad084d3a407bdc9a955c441b8e7ff2d6954beb05ba609ffc12716739`
-- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-amd64.zip)
-  SHA-256：`d8df4f073ba1d003b2003659adf12fb4a6dab8ddba74982b86d5a2b682b0811a`
-- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-darwin-arm64.zip)
-  SHA-256：`d05c8a634d676db42309074b8f5b7e442ca0c7b7d7855a03ed62fe5089329662`
-- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.3.2-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.3.2-linux-amd64.zip)
-  SHA-256：`df742da8f1a53499cc544609ce3ef777a5df30846cd3a522464e9ff7c1d6c752`
+- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-windows-amd64.zip)
+  SHA-256：`fe5bf18d55db7327e2a080c6404fedcefbd8f7fb33de17897e43a06aea1369cc`
+- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-amd64.zip)
+  SHA-256：`9068328456d6f1ac5bd61645e7639509b80abec870a937dda2b6bd82e480d0e7`
+- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-arm64.zip)
+  SHA-256：`646158b530abd761488c217bb86f552e9b1054b66be0e953e8dfc9fab8719aa3`
+- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-linux-amd64.zip)
+  SHA-256：`bf4a1420ec10765e67b4a74ec50ef1dbbb1588ab1f901f03f522250c1dbd234b`
+
+0.4.0 的变化（相对上一个公开版本 0.3.2）：
+
+- **图文作品（抖音的 note）现在能采集了。** 桌面端的 `download` 接受图文链接（`/note/<编号>`、分享短链，以及写在 `/video/<编号>` 里的图文）。正文和图片落到下载目录的 `notes/douyin-<作品编号>/`：`images/01.jpg…`、同名 `.txt`（正文原文）和 `.json`（作品信息、每张图的字节数、SHA-256 与像素，`complete: true` 才算全部取到）。图片按页面提供的展示图逐张取回（JPEG/PNG 优先，不转码、不加水印、不改地址），取到第一张就开始落盘，不等全部取齐。实况图附带的短视频与配乐本轮不采，只在 JSON 里记录。
+- **图文的评论区也能导出。** 在图文页上 `comments` 读同一套评论数据，导出 JSON 的 `permalink` 写图文自己的 `/note/` 地址。
+- **用 `/video/<编号>` 打开图文时不再白等。** 站点先用一份没有播放器、没有作品数据的空壳页过渡几秒到几十秒（实测最长 70 秒）；0.4.0 给这种页面两倍的无进展等待（120 秒），其余页面仍是 60 秒。作品不存在或被删除时，站点跳到精选页，任务立即以「作品身份无效」结束，不再等满一分钟。
+- **作者的下载开关不再参与判断。** 抖音的网页数据里没有「作者是否允许下载」这个字段（按真实页面抓取核实过）；本次把视频路径里一个从不命中的旧判断删掉，行为不变：不登录能看到的内容，就能下载。
+- **网页上的下载箭头对图文仍只提示「请在桌面端下载」**，图文的手动点击下载在下一轮。
+- **从 0.3.2 升级不用重新登录**：运行新版的 `setup` 即可，登录状态、任务记录、设置和已下载的文件都保留。
 
 0.3.2 的变化（相对上一个公开版本 0.3.1）：
 
@@ -38,11 +47,11 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 - **新增 `logout` 命令。** 撤销平台上的会话并删除本机凭据，不影响浏览器里的官网登录。
 - **`status` 多了登录信息。** 账号、登录时间、最近一次联系平台的时间和凭据存放位置。
 
-Windows 版的 0.3.2 发布包在真实环境里验证过图文链接的拒绝提示、批量提交、视频下载和从 0.3.1 升级（登录状态保留）；此前的版本验证过登录（含等待之后完成登录）和评论导出。macOS 与 Linux 版由同一份代码构建并通过了打包检查（Linux 版在 Ubuntu 上确认能启动），还没有在真机上完整跑过。
+Windows 版的 0.4.0 发布包在真实环境里验证过：2 张、7 张与 66 张的图文（逐张 SHA-256 核对、`complete: true`）、上一版失败的 2 张图文链接、已删除作品立即失败、视频下载与评论导出、图文评论导出，以及混合批量（合法那条照常处理、非法那条逐条说明原因）。macOS 与 Linux 版由同一份代码构建并通过了打包检查，还没有在真机上完整跑过。
 
 ## 压缩包内容
 
-每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.3.2-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
+每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.4.0-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
 
 | 文件 | 作用 |
 | --- | --- |
