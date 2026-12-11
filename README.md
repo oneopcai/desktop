@@ -1,29 +1,30 @@
 # OneOPCAI Clipper Desktop · 一人AI突围官方下载
 
-OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程序，由 OneOPCAI 一人AI突围开发。它在你的电脑上配合 Google Chrome 完成视频下载、评论与回复导出、账号主页作品快照；任务与结果按 AgentSchool 账号保存在本机。
+OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程序，由 OneOPCAI 一人AI突围开发。它在你的电脑上配合 Google Chrome 完成视频下载、图文作品的手动保存、评论与回复导出、账号主页作品快照；任务与结果按 AgentSchool 账号保存在本机。
 
 本仓库发布官方构建的 Windows、macOS 与 Linux 安装包，以及随包文档。
 
 ## 下载
 
-**当前版本 0.4.0**（内置 OneOPCAI Clipper 浏览器插件 0.7.0）
+**当前版本 0.4.0**（内置 OneOPCAI Clipper 浏览器插件 0.7.1）
 
 - **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-windows-amd64.zip)
-  SHA-256：`fe5bf18d55db7327e2a080c6404fedcefbd8f7fb33de17897e43a06aea1369cc`
+  SHA-256：`432853a4fef3339dc76173a56ae3976fff593b8c6c85b12954af4b28185c5d8a`
 - **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-amd64.zip)
-  SHA-256：`9068328456d6f1ac5bd61645e7639509b80abec870a937dda2b6bd82e480d0e7`
+  SHA-256：`94eb4b18ed1f04805881369542459458c38b7d2ad15183e22817707619a74a51`
 - **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-arm64.zip)
-  SHA-256：`646158b530abd761488c217bb86f552e9b1054b66be0e953e8dfc9fab8719aa3`
+  SHA-256：`ccd0d1dff2777bf7d23ac970d7039d6187633609e2e90f36de7880794f8d83cb`
 - **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-linux-amd64.zip)
-  SHA-256：`bf4a1420ec10765e67b4a74ec50ef1dbbb1588ab1f901f03f522250c1dbd234b`
+  SHA-256：`272eef708e3859c34c495da31fa6456856d5a8e4e2bb4afeccd731b92e44c332`
 
 0.4.0 的变化（相对上一个公开版本 0.3.2）：
 
+- **2026-12-11 安装包刷新：内置插件升到 0.7.1，新增网页上的图文手动下载；桌面程序本身与 0.4.0 相同。**
 - **图文作品（抖音的 note）现在能采集了。** 桌面端的 `download` 接受图文链接（`/note/<编号>`、分享短链，以及写在 `/video/<编号>` 里的图文）。正文和图片落到下载目录的 `notes/douyin-<作品编号>/`：`images/01.jpg…`、同名 `.txt`（正文原文）和 `.json`（作品信息、每张图的字节数、SHA-256 与像素，`complete: true` 才算全部取到）。图片按页面提供的展示图逐张取回（JPEG/PNG 优先，不转码、不加水印、不改地址），取到第一张就开始落盘，不等全部取齐。实况图附带的短视频与配乐本轮不采，只在 JSON 里记录。
 - **图文的评论区也能导出。** 在图文页上 `comments` 读同一套评论数据，导出 JSON 的 `permalink` 写图文自己的 `/note/` 地址。
 - **用 `/video/<编号>` 打开图文时不再白等。** 站点先用一份没有播放器、没有作品数据的空壳页过渡几秒到几十秒（实测最长 70 秒）；0.4.0 给这种页面两倍的无进展等待（120 秒），其余页面仍是 60 秒。作品不存在或被删除时，站点跳到精选页，任务立即以「作品身份无效」结束，不再等满一分钟。
 - **作者的下载开关不再参与判断。** 抖音的网页数据里没有「作者是否允许下载」这个字段（按真实页面抓取核实过）；本次把视频路径里一个从不命中的旧判断删掉，行为不变：不登录能看到的内容，就能下载。
-- **网页上的下载箭头对图文仍只提示「请在桌面端下载」**，图文的手动点击下载在下一轮。
+- **网页上的下载箭头可以直接保存图文了（插件 0.7.1）。** 在 `/note/<编号>` 详情页把鼠标移到图片上，点同一排的圆形「下载图文」箭头：正文和图片保存到 `下载目录/notes/douyin-<作品编号>/`（`images/01.jpg…`、同名 `.txt`、同名 `.json`，`complete: true` 才算全部写完）。这条路径不要求 Desktop 运行，也不要求 AgentSchool 登录；第一次点击需要允许浏览器下载权限一次。旁边的「下载评论」胶囊是插件的评论导出按钮，不是抖音的。
 - **从 0.3.2 升级不用重新登录**：运行新版的 `setup` 即可，登录状态、任务记录、设置和已下载的文件都保留。
 
 0.3.2 的变化（相对上一个公开版本 0.3.1）：
