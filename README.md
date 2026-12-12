@@ -6,16 +6,23 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 
 ## 下载
 
-**当前版本 0.4.1**（内置 OneOPCAI Clipper 浏览器插件 0.7.2）
+**当前版本 0.4.2**（内置 OneOPCAI Clipper 浏览器插件 0.7.3）
 
-- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-windows-amd64.zip)
-  SHA-256：`65aebff686541795bec03e689dd7ea3a4f8060f4355d349f40814e1beb9dc8a5`
-- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-amd64.zip)
-  SHA-256：`9d83be8fd5782be3536ba4952f5f062d2c8989cef392b417f9e11ac1c9a4eccb`
-- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-arm64.zip)
-  SHA-256：`8c92fc5cb89fb3cf1c128f9350bb66e047fd8dcdf6ba6948893fcd3ecf2c7ace`
-- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-linux-amd64.zip)
-  SHA-256：`ecab814af3e710bc08fb6b9da11fd74a7584a48e167ad2334655b603d27d95c0`
+- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-windows-amd64.zip)
+  SHA-256：`0b21a99f29daa5a72c6b8d4f24fdd6f081be027113c1a9cf0f6e4cc0b33a850b`
+- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-amd64.zip)
+  SHA-256：`0cb500aefd502ec44a696504ab9eeed461c7aa2b270cdbeaf4ee45e501e7860f`
+- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-darwin-arm64.zip)
+  SHA-256：`9dc3f9ccb681e1a99e30c41f360a14ed9fc28fedca0f14a782a0f19b4bcf1af0`
+- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.2-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.2-linux-amd64.zip)
+  SHA-256：`83254379bd469e96750bbc457f58c5d92a99ec3990a2c88f9f7667f4ea7f2437`
+
+0.4.2 的变化（相对 0.4.1）：
+
+- **手动下载图文也必须先登录 AgentSchool。** 插件所有功能（收藏、视频下载、图文下载、评论导出）统一要求浏览器里已登录 AgentSchool；未登录时点图文下载箭头只提示登录，不读取图片、不申请下载权限、不落盘。
+- **内置插件升到 0.7.3**：内容脚本先做账号校验，后台 `note.prepare` / `note.download` 再做一次会话校验；登出后正在进行的图文批量会在下一个文件停止。
+- 桌面端自带的 `download` / `comments` / `profile` 仍由桌面自己的登录把关；无登录返回 `auth_required`。
+- **从 0.4.1 升级不用重新登录**：运行新版 `setup` 即可，登录状态、任务记录、设置和已下载文件都保留。
 
 0.4.1 的变化（相对 0.4.0）：
 
@@ -59,7 +66,7 @@ Windows 版的 0.4.0 发布包在真实环境里验证过：2 张、7 张与 66 
 
 ## 压缩包内容
 
-每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.4.1-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
+每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.4.2-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
 
 | 文件 | 作用 |
 | --- | --- |
