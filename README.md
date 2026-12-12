@@ -6,16 +6,23 @@ OneOPCAI Clipper Desktop 是 OneOPCAI Clipper 浏览器插件的桌面配套程�
 
 ## 下载
 
-**当前版本 0.4.0**（内置 OneOPCAI Clipper 浏览器插件 0.7.1）
+**当前版本 0.4.1**（内置 OneOPCAI Clipper 浏览器插件 0.7.2）
 
-- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-windows-amd64.zip)
-  SHA-256：`432853a4fef3339dc76173a56ae3976fff593b8c6c85b12954af4b28185c5d8a`
-- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-amd64.zip)
-  SHA-256：`94eb4b18ed1f04805881369542459458c38b7d2ad15183e22817707619a74a51`
-- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-darwin-arm64.zip)
-  SHA-256：`ccd0d1dff2777bf7d23ac970d7039d6187633609e2e90f36de7880794f8d83cb`
-- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.0-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.0-linux-amd64.zip)
-  SHA-256：`272eef708e3859c34c495da31fa6456856d5a8e4e2bb4afeccd731b92e44c332`
+- **Windows x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-windows-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-windows-amd64.zip)
+  SHA-256：`65aebff686541795bec03e689dd7ea3a4f8060f4355d349f40814e1beb9dc8a5`
+- **macOS Intel（x64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-amd64.zip)
+  SHA-256：`9d83be8fd5782be3536ba4952f5f062d2c8989cef392b417f9e11ac1c9a4eccb`
+- **macOS Apple Silicon（arm64）**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-arm64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-darwin-arm64.zip)
+  SHA-256：`8c92fc5cb89fb3cf1c128f9350bb66e047fd8dcdf6ba6948893fcd3ecf2c7ace`
+- **Linux x64**：[Gitee 下载（国内推荐）](https://gitee.com/oneopcai/desktop/raw/main/OneOPCAI-Clipper-Desktop-0.4.1-linux-amd64.zip) · [GitHub 下载](https://raw.githubusercontent.com/oneopcai/desktop/main/OneOPCAI-Clipper-Desktop-0.4.1-linux-amd64.zip)
+  SHA-256：`ecab814af3e710bc08fb6b9da11fd74a7584a48e167ad2334655b603d27d95c0`
+
+0.4.1 的变化（相对 0.4.0）：
+
+- **纯微信账号可以直接在桌面端登录。** 未绑定邮箱的账号（`email=null`）现在可以通过 `oneopcai-clipper login` 完成 AgentSchool 登录；桌面端 `status` 用微信账号名（`full_name`）显示，不再出现空邮箱或 UUID。登录页提示明确为「微信扫码关注『一人AI突围』公众号并发送配对码」；已绑定邮箱的账号仍可用邮箱验证码。
+- **内置插件升到 0.7.2**：插件接受空邮箱会话，标识只使用账号 ID，资料展示回退到 `full_name`。
+- Windows 版 0.4.1 已在纯微信账号（未绑定邮箱）上真机验证：登录、`status`、`download`、`profile` 均通过；`comments` 任务完成，但遇到抖音站点验证时为 partial（不是登录失败）。
+- **从 0.4.0 升级不用重新登录**：运行新版 `setup` 即可，登录状态、任务记录、设置和已下载文件都保留。
 
 0.4.0 的变化（相对上一个公开版本 0.3.2）：
 
@@ -52,7 +59,7 @@ Windows 版的 0.4.0 发布包在真实环境里验证过：2 张、7 张与 66 
 
 ## 压缩包内容
 
-每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.4.0-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
+每个 ZIP 解压后是一个以 `OneOPCAI-Clipper-Desktop-0.4.1-<系统>-<架构>` 命名的文件夹。请保留整个文件夹使用，不要只复制主程序；安装教程、说明和配套 Skill 都随包提供。
 
 | 文件 | 作用 |
 | --- | --- |
